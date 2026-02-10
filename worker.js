@@ -7,25 +7,24 @@ export default {
     const finalUrl = `${upstream}${targetPath}${targetQuery}`;
 
     // Fungsi untuk membuat IP Indonesia Palsu (Random)
-    // Range 36.x.x.x sering dipakai Telkomsel/Indihome
     const randomIP = () => `36.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}.${Math.floor(Math.random() * 255)}`;
     const fakeIP = randomIP();
 
     const requestHeaders = new Headers();
     
-    // Header Wajib Penyamaran
+    // Header Penyamaran
     requestHeaders.set('User-Agent', 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/125.0.0.0 Safari/537.36');
     requestHeaders.set('Referer', 'https://sansekai.my.id/'); 
     requestHeaders.set('Origin', 'https://sansekai.my.id');
     
-    // Header IP Spoofing agar dikira user asli Indonesia
+    // Header IP Spoofing
     requestHeaders.set('X-Forwarded-For', fakeIP);
     requestHeaders.set('X-Real-IP', fakeIP);
     requestHeaders.set('Client-IP', fakeIP);
     requestHeaders.set('True-Client-IP', fakeIP);
 
     requestHeaders.set('Accept', 'application/json, text/plain, */*');
-    requestHeaders.set('Accept-Language': 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7');
+    requestHeaders.set('Accept-Language', 'id-ID,id;q=0.9,en-US;q=0.8,en;q=0.7');
     requestHeaders.set('Cache-Control', 'no-cache');
 
     const newRequest = new Request(finalUrl, {
